@@ -59,4 +59,61 @@ class Solution:
             totalCost+=w
         return totalCost
             
-            
+
+
+Leetcode 1168
+
+
+
+import heapq
+class Solution:
+    def find(self,x):
+        if self.par[x]==x:
+            return x
+        curr_par = self.par[x]
+        recans = self.find(curr_par)
+        self.par[x]=recans
+        return recans
+
+    def union(self,x,y):
+        rankx = self.rank[x]
+        ranky = self.rank[y]
+
+        if rankx == ranky:
+            self.par[x]=y
+            self.rank[y]+=1
+        elif rankx>ranky:
+            self.par[y]=x
+        else:
+            self.par[x]=y
+    def minCostToSupplyWater(self, n: int, wells: list[int], pipes: list[list[int]]) -> int:
+        wellNode = n+1
+        pq=[]
+        self.rank=[1]*(n+1)
+        self.par = [i for i in range(n+1)] 
+        for pipe in pipes:
+            u = pipe[0]
+            v = pipe[1]
+            cost = pipe[2]
+            heapq.heappush(pq,(cost,u,v))
+
+        for i in range(n):
+            heapq.heappush(pq,(wells[i],0,i+1))
+
+        totalCost = 0
+        while pq:
+
+            cost,u,v = heapq.heappop(pq)
+
+            parU = self.find(u)
+            parV = self.find(v)
+
+            if parU == parV:
+                continue
+            totalCost+=cost
+            self.union(parU,parV)
+        
+        return totalCost
+
+
+        
