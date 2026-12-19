@@ -148,6 +148,20 @@ class Solution:
         ma = min(ra1,ra2)+grid[sr][sc]
         dp[sr][sc]=ma
         return ma
+    def mps_tab(self,m,n,arr):
+        dp = [[0]*n for _ in range(m)]
+        for i in range(m-1,-1,-1):
+            for j in range(n-1,-1,-1):
+
+                if i==m-1 and j==n-1:
+                    dp[i][j]=arr[i][j]
+                
+                else:
+                    ra1 = dp[i+1][j] if i+1<m else float('inf')
+                    ra2 = dp[i][j+1] if j+1<n else float('inf')
+                    dp[i][j]=min(ra1,ra2)+arr[i][j]
+
+        return dp[0][0]
     def mps_rec(self,sr,sc,dr,dc,grid):
         if sr>dr or sc>dc:
             return float('inf')
@@ -161,5 +175,6 @@ class Solution:
         n = len(grid)
         m = len(grid[0])
         dp = [[-1]*m for _ in range(n)]
-        return self.mps_memo(0,0,n-1,m-1,grid,dp)
+        # return self.mps_memo(0,0,n-1,m-1,grid,dp)
+        return self.mps_tab(n,m,grid)
         
